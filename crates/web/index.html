@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#141120">
+  <meta name="description" content="Mental — voz, vídeo e conversa">
+  <title>Mental</title>
+  <link data-trunk rel="rust" data-bin="mental-web" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int --enable-mutable-globals --enable-reference-types --enable-sign-ext --enable-multivalue" data-cargo-profile-release="wasm-release">
+  <link data-trunk rel="css" href="styles.css">
+  <link data-trunk rel="css" href="chat.css">
+  <link data-trunk rel="css" href="panels.css">
+  <link data-trunk rel="copy-file" href="assets/logo.svg">
+  <link data-trunk rel="copy-file" href="assets/gate-worklet.js">
+  <link data-trunk rel="copy-file" href="assets/manifest.webmanifest">
+  <link data-trunk rel="copy-file" href="assets/sw.js">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <noscript>O Mental precisa de JavaScript e WebAssembly.</noscript>
+</body>
+</html>

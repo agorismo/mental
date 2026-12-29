@@ -1,0 +1,40 @@
+# Serviço systemd para rodar o Mental direto no Linux (sem Docker).
+#
+# 1. Compile:   trunk build --release (em crates/web) e
+#               cargo build --release -p mental-server
+# 2. Instale:   sudo cp target/release/mental-server /usr/local/bin/
+#               sudo cp -r crates/web/dist /opt/mental/web
+#               sudo useradd --system --home /opt/mental mental
+#               sudo mkdir -p /opt/mental/data && sudo chown -R mental: /opt/mental
+# 3. Ajuste o IP público abaixo e:
+#               sudo cp deploy/mental.service /etc/systemd/system/
+#               sudo systemctl enable --now mental
+
+[Unit]
+Description=Mental — voz, vídeo e conversa
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mental
+Group=mental
+Environment=MENTAL_BIND=0.0.0.0:7700
+Environment=MENTAL_MEDIA_PORT=7701
+Environment=MENTAL_DATA_DIR=/opt/mental/data
+Environment=MENTAL_WEB_DIR=/opt/mental/web
+# Troque pelo IP ou domínio público da máquina:
+Environment=MENTAL_PUBLIC_IP=127.0.0.1
+ExecStart=/usr/local/bin/mental-server
+Restart=on-failure
+RestartSec=3
+
+# Reforço de segurança
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/mental/data
+
+[Install]
+WantedBy=multi-user.target

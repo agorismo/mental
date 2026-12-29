@@ -1,0 +1,40 @@
+[package]
+name = "mental-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Embute a interface web no executável (rode `trunk build --release` antes).
+embed-web = ["dep:rust-embed"]
+
+[dependencies]
+mental-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow = "1"
+argon2 = "0.6"
+axum = { version = "0.8", features = ["ws", "multipart"] }
+futures-util = "0.3"
+hmac = "0.13"
+mime_guess = "2"
+parking_lot = "0.12"
+rand = "0.10"
+rusqlite = { version = "0.44", features = ["bundled"] }
+rust-embed = { version = "8", optional = true }
+sha1 = "0.11"
+sha2 = "0.11"
+socket2 = "0.6"
+str0m = { version = "0.26", default-features = false, features = ["rust-crypto"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs", "signal", "io-util"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["cors", "fs", "set-header", "trace", "compression-gzip"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+futures-util = { version = "0.3", features = ["sink"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart"] }
+tokio-tungstenite = "0.30"

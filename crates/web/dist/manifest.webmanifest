@@ -1,0 +1,11 @@
+{
+  "name": "Mental",
+  "short_name": "Mental",
+  "description": "Voz, vídeo e conversa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141120",
+  "theme_color": "#141120",
+  "lang": "pt-BR",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

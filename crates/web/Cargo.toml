@@ -1,0 +1,36 @@
+[package]
+name = "mental-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mental-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+console_error_panic_hook = "0.1"
+futures = "0.3"
+gloo-net = { version = "0.8", default-features = false, features = ["http", "websocket", "json"] }
+gloo-timers = { version = "0.4", features = ["futures"] }
+js-sys = "0.3"
+leptos = { version = "0.8", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "AnalyserNode", "AudioContext", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam",
+  "AudioScheduledSourceNode", "AudioWorklet", "AudioWorkletNode", "Blob", "Clipboard", "ClipboardEvent", "DataTransfer",
+  "DisplayMediaStreamConstraints", "Document", "DomRect", "DragEvent", "Element", "Event", "EventTarget",
+  "File", "FileList", "FormData", "GainNode", "HtmlAudioElement", "HtmlElement", "HtmlInputElement",
+  "HtmlMediaElement", "HtmlSelectElement", "HtmlTextAreaElement", "HtmlVideoElement", "KeyboardEvent",
+  "Location", "MediaDeviceInfo", "MediaDeviceKind", "MediaDevices", "MediaStream",
+  "MediaStreamAudioDestinationNode", "MediaStreamAudioSourceNode", "MediaStreamConstraints",
+  "MediaStreamTrack", "MessageEvent", "MessagePort", "MouseEvent", "Navigator", "Node", "Notification",
+  "NotificationOptions", "NotificationPermission", "OscillatorNode", "OscillatorType", "Performance",
+  "RtcConfiguration", "RtcIceConnectionState", "RtcIceGatheringState", "RtcIceServer",
+  "RtcPeerConnection", "RtcPeerConnectionState", "RtcRtpReceiver", "RtcRtpSender", "RtcRtpTransceiver",
+  "RtcRtpTransceiverDirection", "RtcRtpTransceiverInit", "RtcSdpType", "RtcSessionDescription",
+  "RtcSessionDescriptionInit", "Storage", "Window", "History",
+]

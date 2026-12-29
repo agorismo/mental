@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#141120">
+  <meta name="description" content="Mental — voz, vídeo e conversa">
+  <title>Mental</title>
+  
+<script type="module">
+import init, * as bindings from '/mental-web-2581d2ccb884dfb5.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/mental-web-88cae761310b28c4_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <link rel="stylesheet" href="/styles-1136a16180265282.css" integrity="sha384-7cNeMv1iPNKqqCynrqsL0TmMdPjRrTNY0+0YwwrYPX0BBiNyAT9Oyb8C28FESeX8"/>
+  <link rel="stylesheet" href="/chat-86da08d9f15cd454.css" integrity="sha384-ZKfWl9w9N1MffmcFAPyUEsbUQ5n6/aM9qUrlHe63nH2FxfL2NWk8czmGtO3Uhx/c"/>
+  <link rel="stylesheet" href="/panels-6c72ac99be1104e6.css" integrity="sha384-QW+nxP0tXDsmSvj1z/GDtHcg4csuSJCu2zOAuFbp5BirSElPDkB1JBzF49bec6VQ"/>
+  
+  
+  
+  
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="modulepreload" href="/mental-web-2581d2ccb884dfb5.js" crossorigin="anonymous" integrity="sha384-rUl2ILbiytG5xWEXkTGOr9sRDrTz2t/b6/NgA6wJDxxHISSongnvgB1s2Lzdk8vV"><link rel="preload" href="/mental-web-88cae761310b28c4_bg.wasm" crossorigin="anonymous" integrity="sha384-OE6zfxLI6AvOkhzbEkT06lQzpobexTYTIh7zujKVrK4whKWuIs2K+X5XOsUFGJ6V" as="fetch" type="application/wasm"></head>
+<body>
+  <noscript>O Mental precisa de JavaScript e WebAssembly.</noscript>
+</body>
+</html>

@@ -1,0 +1,13 @@
+pub mod app;
+mod auth;
+mod call;
+mod chat;
+mod common;
+mod composer;
+mod friends;
+mod menus;
+mod modals;
+mod panels;
+mod server_settings;
+mod settings;
+mod sidebar;

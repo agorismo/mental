@@ -1,0 +1,25 @@
+services:
+  mental:
+    build: .
+    image: mental:latest
+    restart: unless-stopped
+    environment:
+      # Troque pelo IP (ou use uma rede host) para que outras máquinas
+      # consigam enviar e receber a mídia de voz/vídeo.
+      MENTAL_PUBLIC_IP: ${MENTAL_PUBLIC_IP:-127.0.0.1}
+      MENTAL_MAX_UPLOAD_MB: ${MENTAL_MAX_UPLOAD_MB:-50}
+      # Para fechar os cadastros depois de criar sua conta: "closed".
+      MENTAL_REGISTRATION: ${MENTAL_REGISTRATION:-open}
+      # Opcional: um servidor TURN ajuda quem está atrás de NAT difícil.
+      MENTAL_STUN: ${MENTAL_STUN:-}
+      MENTAL_TURN: ${MENTAL_TURN:-}
+      MENTAL_TURN_USER: ${MENTAL_TURN_USER:-}
+      MENTAL_TURN_PASS: ${MENTAL_TURN_PASS:-}
+    ports:
+      - "7700:7700/tcp"
+      - "7701:7701/udp"
+    volumes:
+      - mental-data:/app/data
+
+volumes:
+  mental-data:
